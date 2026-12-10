@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount due: Poorvika &amp; Anoop Rao Kordcal v. Trishul Developers</title>
+<meta name="description" content="Live refund and interest calculation under K-RERA order CMP/200103/0005130 (Mittal Palms, Flat C-602).">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1b19; --muted:#6a665f; --line:#e4e0d8; --accent:#1f4e5f; --accent-soft:#e8f0f2;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141413; --surface:#1c1c1a; --ink:#ecebe6; --muted:#9a968d; --line:#2f2e2b; --accent:#8fc3d3; --accent-soft:#1d2a2e}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:680px;margin:0 auto;padding:40px 20px 24px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1{font:400 1.5rem/1.3 var(--serif);margin:0 0 4px}
+h2{font:600 1rem/1.4 var(--sans);margin:0 0 8px}
+.sub{color:var(--muted);margin:0;font-size:.9rem}
+.total{margin:36px 0 8px}
+.total .lbl{color:var(--muted);font-size:.9rem}
+.total .amt{font:400 clamp(2.4rem,11vw,3.6rem)/1.1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:2px 0;overflow-wrap:anywhere}
+.total .note{color:var(--muted);font-size:.85rem;margin:0}
+dl.rows{margin:28px 0 0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row dt{margin:0}.row dt small{display:block;color:var(--muted);font-size:.8rem}
+.row dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+section{margin-top:40px}
+.rate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.rate label{display:block;font-size:.9rem;margin-bottom:6px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=number]{font:inherit;width:6.5rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--accent-soft)}
+.eff{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+details+details{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details>*:not(summary){margin-top:12px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+tfoot td{font-weight:600;border-bottom:0}
+ul{padding-left:1.1rem;margin:8px 0}li{margin:6px 0}
+p{margin:8px 0}
+footer{max-width:680px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Amount due under the K-RERA order</h1>
+  <p class="sub">Poorvika &amp; Anoop Rao Kordcal v. M/s Trishul Developers &amp; others<br>CMP/200103/0005130 · Mittal Palms, Flat C-602 · Order dated 3 October 2022</p>
+
+  <div class="total" aria-live="polite">
+    <div class="lbl">Total due as of <span id="asof">…</span></div>
+    <div class="amt" id="total">…</div>
+    <p class="note">Updates automatically every day (India time).</p>
+  </div>
+
+  <dl class="rows">
+    <div class="row"><dt>Principal refund<small>Fourteen payments, 7 Aug 2013 – 22 Jul 2014</small></dt><dd id="principal"></dd></div>
+    <div class="row"><dt>Interest, pre-RERA<small>9% a year, payment date to 30 Apr 2017</small></dt><dd id="pre"></dd></div>
+    <div class="row"><dt>Interest, post-RERA<small id="postsub">From 1 May 2017 to today</small></dt><dd id="post"></dd></div>
+  </dl>
+
+  <section>
+    <h2>Post-RERA rate</h2>
+    <div class="rate">
+      <label for="mclr">SBI MCLR used (% a year)</label>
+      <div class="ctl">
+        <input id="mclr" type="number" inputmode="decimal" step="0.05" min="0" max="30" value="8.7">
+        <button type="button" id="reset">Reset to 8.70</button>
+      </div>
+      <p class="eff" id="eff"></p>
+    </div>
+  </section>
+
+  <section>
+    <details>
+      <summary>Why 8.70% is the default MCLR</summary>
+      <p>The order awards post-RERA interest at “SBI MCLR + 2%” from 1 May 2017 until realisation, but does not name an MCLR figure. SBI revises its MCLR every month, so a single number is a simplification and the right figure is open to dispute.</p>
+      <p>This page uses 8.70%, the highest SBI MCLR figure in the underlying calculation sheet, for these reasons:</p>
+      <ul>
+        <li>Karnataka’s RERA rules fix the rate as the State Bank of India’s <em>highest</em> marginal cost of lending rate plus two percent (Rule 16; please confirm against the gazetted text).</li>
+        <li>One fixed rate is simple to audit and reproduce. Anyone can check the arithmetic.</li>
+        <li>It gives the upper end of the claim. If a lower or month-by-month rate is accepted, enter it above and the totals update.</li>
+      </ul>
+      <p>Check the actual rates here:</p>
+      <ul>
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=10295" target="_blank" rel="noopener">RBI Master Direction on Interest Rate on Advances (MCLR framework)</a>. RBI sets the rules; each bank publishes its own MCLR.</li>
+        <li><a href="https://sbi.bank.in/web/interest-rates/interest-rates/mclr" target="_blank" rel="noopener">SBI MCLR rates and history</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>How it is calculated</summary>
+      <ul>
+        <li><strong>Pre-RERA:</strong> principal × 9% × days from each payment to 30 Apr 2017 ÷ 365.</li>
+        <li><strong>Post-RERA:</strong> principal × (MCLR + 2)% × days from 1 May 2017 to today ÷ 365.</li>
+        <li>Simple interest, no compounding. A 365-day year is used throughout, as in the calculation sheet.</li>
+        <li>Interest runs until the amount is realised, so the total grows each day.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Payment-wise breakdown</summary>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Paid on</th><th>Amount</th><th>Pre-RERA</th><th>Post-RERA</th></tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot id="foot"></tfoot>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Source document: <a href="/aporder/5130.pdf" target="_blank" rel="noopener">K-RERA order, CMP/200103/0005130 (PDF)</a></p>
+  <p>This is an informational estimate based on the order and the payment schedule. It is not legal advice, and the Authority’s order governs.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULT_MCLR = 8.7, SPREAD = 2, PRE_RATE = 9;
+  var PRE_END = Date.UTC(2017,3,30), POST_START = Date.UTC(2017,4,1), DAY = 86400000;
+  var PAYMENTS = [
+    ["2013-08-07",150000],["2013-09-18",187500],["2013-09-26",187500],["2013-09-27",187500],
+    ["2013-09-28",187500],["2013-09-30",50000],["2013-10-31",425000],["2013-10-31",425000],
+    ["2013-10-31",425000],["2013-10-31",425000],["2014-07-22",188000],["2014-07-22",188000],
+    ["2014-07-22",188000],["2014-07-22",188000]
+  ].map(function(p){var d=p[0].split("-");return {iso:p[0],t:Date.UTC(+d[0],+d[1]-1,+d[2]),amt:p[1]};});
+
+  var inr = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2});
+  var dfmt = new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  var $ = function(id){return document.getElementById(id);};
+
+  function todayIST(){
+    var s = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date()).split("-");
+    return Date.UTC(+s[0],+s[1]-1,+s[2]);
+  }
+  function days(a,b){return Math.round((b-a)/DAY);}
+
+  function compute(today, mclr){
+    var postDays = Math.max(0, days(POST_START, today));
+    var rate = mclr + SPREAD, principal = 0, pre = 0, post = 0, rows = [];
+    PAYMENTS.forEach(function(p){
+      var i1 = p.amt * (days(p.t, PRE_END)/365) * (PRE_RATE/100);
+      var i2 = p.amt * (postDays/365) * (rate/100);
+      principal += p.amt; pre += i1; post += i2;
+      rows.push({t:p.t, amt:p.amt, pre:i1, post:i2});
+    });
+    return {principal:principal, pre:pre, post:post, total:principal+pre+post, rows:rows, rate:rate, postDays:postDays};
+  }
+
+  function readMclr(){
+    var v = parseFloat($("mclr").value);
+    return (isFinite(v) && v >= 0) ? v : DEFAULT_MCLR;
+  }
+
+  var lastDay = null;
+  function render(){
+    var today = todayIST(), mclr = readMclr(), r = compute(today, mclr);
+    lastDay = today;
+    $("asof").textContent = dfmt.format(today);
+    $("total").textContent = inr.format(r.total);
+    $("principal").textContent = inr.format(r.principal);
+    $("pre").textContent = inr.format(r.pre);
+    $("post").textContent = inr.format(r.post);
+    $("postsub").textContent = "From 1 May 2017 to " + dfmt.format(today) + " (" + r.postDays.toLocaleString("en-IN") + " days)";
+    $("eff").textContent = "Effective rate: " + mclr.toFixed(2) + "% + " + SPREAD + "% = " + r.rate.toFixed(2) + "% a year.";
+    $("rows").innerHTML = r.rows.map(function(x){
+      return "<tr><td>"+dfmt.format(x.t)+"</td><td>"+inr.format(x.amt)+"</td><td>"+inr.format(x.pre)+"</td><td>"+inr.format(x.post)+"</td></tr>";
+    }).join("");
+    $("foot").innerHTML = "<tr><td>Total</td><td>"+inr.format(r.principal)+"</td><td>"+inr.format(r.pre)+"</td><td>"+inr.format(r.post)+"</td></tr>";
+  }
+
+  $("mclr").addEventListener("input", render);
+  $("reset").addEventListener("click", function(){$("mclr").value = DEFAULT_MCLR; render();});
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden && todayIST()!==lastDay) render(); });
+  setInterval(function(){ if(todayIST()!==lastDay) render(); }, 60000);
+  render();
+})();
+</script>
+</body>
+</html>
