@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnataka RERA Interest &amp; RRC Recovery Calculator — CMP/200103/0005130</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI Sans), JetBrains Mono (Tabular Figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#171717',
+            muted: '#57534E',
+            rule: '#E7E2D8',
+            forest: '#1E463A',
+            forestSoft: '#EEF4F1',
+            brass: '#8A5A1E',
+            brassSoft: '#FBF5EC',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #171717;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink font-sans antialiased selection:bg-forestSoft selection:text-forest">
+  <!-- Top Masthead -->
+  <header class="border-b border-rule bg-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium tracking-wider uppercase text-muted mb-3">
+        <span>Karnataka Real Estate Regulatory Authority (K-RERA)</span>
+        <span class="font-mono text-forest">RRC Ref: RERA/Revenue/5130/2023-24</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-ink leading-tight">
+        RRC &amp; Daily Post-Order Interest Calculator
+      </h1>
+
+      <p class="mt-2.5 text-sm sm:text-base text-muted max-w-3xl leading-relaxed">
+        Complaint No. <span class="font-mono text-ink font-medium">CMP/200103/0005130</span> &mdash;
+        <span class="text-ink font-medium">Poorvika &amp; Anoop Rao Kordcal</span> vs.
+        <span class="text-ink font-medium">M/s Trishul Developers</span> (Project: <span class="italic">Mittal Palms</span>).
+        Calculates daily interest on the locked principal of <span class="font-mono text-ink font-medium">₹34,02,000</span> at
+        <span class="font-mono text-ink font-medium">MCLR + 2.00%</span> starting from <span class="font-mono text-ink font-medium">20/06/2023</span>
+        and adds it to the crystallized RRC amount of <span class="font-mono text-ink font-medium">₹65,53,598</span> as on <span class="font-mono text-ink font-medium">19/06/2023</span>.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-7">
+    <!-- Prominent Formula & Final Recoverable Figure Showcase -->
+    <section aria-label="Final Recoverable Calculation" class="border-2 border-forest bg-surface p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block border border-forest/20 bg-forestSoft px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-forest">
+            Final Recoverable Figure
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink">
+              RRC Figure + Daily Interest on ₹34,02,000 From 20/06/2023 @ MCLR+2%
+            </h2>
+            <div class="relative inline-block group">
+              <button
+                type="button"
+                aria-label="MCLR Calculation Information from SBI Website"
+                class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-forest/30 bg-forestSoft font-mono text-xs font-semibold text-forest hover:bg-forest hover:text-surface focus:outline-none focus:ring-2 focus:ring-forest"
+              >
+                i
+              </button>
+              <div
+                role="tooltip"
+                class="pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 w-72 sm:w-80 z-30 border border-rule bg-surface p-3.5 text-left shadow-lg"
+              >
+                <div class="text-xs font-semibold uppercase tracking-wider text-forest mb-1">
+                  MCLR Calculation (SBI Reference)
+                </div>
+                <p id="mclrTooltipText" class="text-xs text-muted leading-relaxed">
+                  Interest rate equals <span class="font-mono text-ink font-medium">SBI MCLR + 2.00%</span>. 8.15% was the highest MCLR on the date of this interest calculation as per the RERA order. Check rates on the
+                  <a
+                    href="https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline font-medium text-forest hover:text-ink"
+                  >SBI MCLR Historical Data</a> page.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p id="prominentFormulaLine" class="font-mono text-xs sm:text-sm text-muted bg-paper border border-rule px-3.5 py-2.5 leading-relaxed">
+            ₹65,53,598 (RRC as on 19/06/2023) + Interest on ₹34,02,000 @ 10.15% p.a. from 20/06/2023
+          </p>
+        </div>
+
+        <div class="border border-rule bg-paper px-5 py-4 sm:px-7 sm:py-5 lg:text-right shrink-0">
+          <div id="prominentFinalLabel" class="text-xs font-semibold uppercase tracking-wider text-muted">
+            Total Recoverable Amount
+          </div>
+          <div id="prominentFinalValue" class="font-mono text-3xl sm:text-4xl font-bold text-forest mt-1 tracking-tight">
+            ₹65,53,598.00
+          </div>
+          <div id="prominentFinalSub" class="text-xs text-muted mt-1.5">
+            RRC ₹65,53,598 + Daily Interest ₹0.00
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locked Case Figures & Interactive Parameters -->
+    <section aria-label="Case Figures and Calculation Inputs" class="border border-rule bg-surface p-5 sm:p-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-rule pb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-forest">
+            Parameters &amp; Locked Case Values
+          </span>
+          <h2 class="font-serif text-2xl text-ink mt-0.5">
+            Calculation Inputs
+          </h2>
+        </div>
+        <p class="text-xs text-muted">
+          Principal (₹34,02,000) and RRC figure (₹65,53,598) are locked per RERA order &amp; RRC.
+        </p>
+      </div>
+
+      <!-- Locked Read-Only Case Figures -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="border border-rule bg-paper p-4">
+          <div class="text-xs font-medium uppercase tracking-wider text-muted">Locked Principal Paid</div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-ink mt-1">₹34,02,000</div>
+          <div class="text-xs text-muted mt-1">Refund principal u/s 18 (Order dt. 03/10/2022)</div>
+        </div>
+
+        <div class="border border-rule bg-paper p-4">
+          <div class="text-xs font-medium uppercase tracking-wider text-muted">RRC Figure (As on 19/06/2023)</div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-ink mt-1">₹65,53,598</div>
+          <div class="text-xs text-muted mt-1">Execution order dt. 19/06/2023; RRC dt. 01/07/2023</div>
+        </div>
+
+        <div class="border border-rule bg-paper p-4">
+          <div class="text-xs font-medium uppercase tracking-wider text-muted">Daily Interest Start Date</div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-ink mt-1">20/06/2023</div>
+          <div class="text-xs text-muted mt-1">Next day after 19/06/2023 RRC cutoff</div>
+        </div>
+      </div>
+
+      <!-- Editable Calculation Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- MCLR Input -->
+        <div>
+          <label for="mclrInput" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            SBI MCLR Rate (% p.a.)
+          </label>
+          <div class="relative flex items-center">
+            <input
+              id="mclrInput"
+              type="number"
+              step="0.05"
+              min="0"
+              max="30"
+              value="8.15"
+              class="w-full border border-rule bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-forest focus:outline-none"
+            />
+            <span class="ml-2 font-mono text-xs font-semibold text-forest bg-forestSoft border border-forest/20 px-2.5 py-2.5 shrink-0">
+              + 2.00% = <span id="effectiveRatePreview">10.15%</span>
+            </span>
+          </div>
+          <p class="mt-1.5 text-xs text-muted leading-relaxed">
+            8.15% was the highest MCLR on the date of this interest calculation as per the RERA order. Verify on
+            <a
+              href="https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline text-forest hover:text-ink font-medium"
+            >SBI MCLR Historical Data</a>.
+          </p>
+        </div>
+
+        <!-- Calculation End Date -->
+        <div>
+          <label for="endDateInput" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Calculate Till Date (Defaults to Today)
+          </label>
+          <input
+            id="endDateInput"
+            type="date"
+            class="w-full border border-rule bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-forest focus:outline-none"
+          />
+          <p id="endDateDisplayNote" class="mt-1.5 text-xs text-muted leading-relaxed">
+            Inclusive daily accrual from 20/06/2023 till selected date.
+          </p>
+        </div>
+
+        <!-- Day-Count Basis -->
+        <div>
+          <label for="dayCountSelect" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Annual Day-Count Basis
+          </label>
+          <select
+            id="dayCountSelect"
+            class="w-full border border-rule bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-forest focus:outline-none"
+          >
+            <option value="365" selected>Actual / 365 days per year</option>
+            <option value="366">Actual / 366 days per year</option>
+          </select>
+          <p class="mt-1.5 text-xs text-muted leading-relaxed">
+            Daily interest = Principal (₹34,02,000) &times; (MCLR + 2%) &divide; Day Basis.
+          </p>
+        </div>
+      </div>
+
+      <!-- Inline Validation / Status Banner -->
+      <div id="validationMessage" class="hidden border border-red-300 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-800"></div>
+    </section>
+
+    <!-- KPI Summary Cards -->
+    <section aria-label="Key Calculation Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="border border-rule bg-surface p-5">
+        <div id="kpi1Label" class="text-xs font-semibold uppercase tracking-wider text-muted">
+          RRC Base (As on 19/06/2023)
+        </div>
+        <div id="kpi1Value" class="font-mono text-2xl font-semibold text-ink mt-1.5">
+          ₹65,53,598.00
+        </div>
+        <div id="kpi1Sub" class="text-xs text-muted mt-1">
+          Principal ₹34,02,000 + Accrual up to 19/06/2023
+        </div>
+      </div>
+
+      <div class="border border-rule bg-surface p-5">
+        <div id="kpi2Label" class="text-xs font-semibold uppercase tracking-wider text-muted">
+          Daily Interest (From 20/06/2023 Till Today)
+        </div>
+        <div id="kpi2Value" class="font-mono text-2xl font-semibold text-brass mt-1.5">
+          ₹0.00
+        </div>
+        <div id="kpi2Sub" class="text-xs text-muted mt-1">
+          Per-day rate: ₹0.00/day
+        </div>
+        <div id="dailyTillTodayNote" class="text-[11px] text-forest font-medium mt-1.5">
+          Calculated daily till today; automatically updates tomorrow.
+        </div>
+      </div>
+
+      <div class="border border-rule bg-surface p-5">
+        <div id="kpi3Label" class="text-xs font-semibold uppercase tracking-wider text-muted">
+          Elapsed Days (From 20/06/2023)
+        </div>
+        <div id="kpi3Value" class="font-mono text-2xl font-semibold text-ink mt-1.5">
+          0 Days
+        </div>
+        <div id="kpi3Sub" class="text-xs text-muted mt-1">
+          Effective rate: 10.15% p.a. (8.15% + 2.00%)
+        </div>
+      </div>
+
+      <div class="border border-rule bg-surface p-5">
+        <div id="kpi4Label" class="text-xs font-semibold uppercase tracking-wider text-muted">
+        Total Recoverable (RRC + Interest)
+      </div>
+      <div id="kpi4Value" class="font-mono text-2xl font-semibold text-forest mt-1.5">
+        ₹65,53,598.00
+      </div>
+      <div id="kpi4Sub" class="text-xs text-muted mt-1">
+        RRC ₹65,53,598 + Interest ₹0.00
+      </div>
+    </div>
+  </section>
+
+  <!-- Document Links -->
+  <section aria-label="Case Documents" class="border border-rule bg-surface p-5 sm:p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-forest">
+          Reference Documents
+        </span>
+        <h2 class="font-serif text-xl text-ink mt-0.5">
+          Order &amp; Recovery Records
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          id="reraOrderLink"
+          href="https://aprera.pages.dev/5130.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 border border-rule bg-paper px-4 py-2.5 text-xs sm:text-sm font-medium text-ink hover:border-forest hover:text-forest transition-colors"
+        >
+          <span>RERA Order</span>
+          <span class="font-mono text-xs text-muted">&rarr;</span>
+        </a>
+
+        <a
+          id="rrcDocumentLink"
+          href="https://aprera.pages.dev/RRC%205130.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 border border-rule bg-paper px-4 py-2.5 text-xs sm:text-sm font-medium text-ink hover:border-forest hover:text-forest transition-colors"
+        >
+          <span>RRC</span>
+          <span class="font-mono text-xs text-muted">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <script>
+    const LOCKED_PRINCIPAL_PAID = 3402000;
+    const LOCKED_RRC_AMOUNT = 6553598;
+    const POST_RRC_START_ISO = '2023-06-20';
+    const DEFAULT_MCLR_RATE = 8.15;
+    const SPREAD_RATE = 2.00;
+    const MS_PER_DAY = 86400000;
+
+    function parseIsoDate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return null;
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return null;
+      const year = Number(parts[0]);
+      const month = Number(parts[1]);
+      const day = Number(parts[2]);
+      if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+      const dt = new Date(year, month - 1, day);
+      if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
+        return null;
+      }
+      dt.setHours(0, 0, 0, 0);
+      return dt;
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatIndianDate(dateObj) {
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const y = dateObj.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatINR(amount) {
+      const safe = Number.isFinite(amount) ? amount : 0;
+      return '₹' + safe.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function formatINRWhole(amount) {
+      const safe = Number.isFinite(amount) ? amount : 0;
+      return '₹' + safe.toLocaleString('en-IN', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      });
+    }
+
+    function computeDailyInterest(principal, annualRatePercent, dayCountBasis) {
+      return (principal * (annualRatePercent / 100)) / dayCountBasis;
+    }
+
+    function buildDailyScheduleFrom20Jun2023(principal, annualRatePercent, dayCountBasis, rrcBase, startDate, endDate) {
+      const rows = [];
+      if (endDate < startDate) {
+        return { rows, elapsedDays: 0, totalInterest: 0 };
+      }
+
+      const dailyInterest = computeDailyInterest(principal, annualRatePercent, dayCountBasis);
+      let cumulativeInterest = 0;
+      let dayIndex = 0;
+
+      const cursor = new Date(startDate.getTime());
+      while (cursor <= endDate) {
+        dayIndex += 1;
+        cumulativeInterest += dailyInterest;
+        rows.push({
+          dayNumber: dayIndex,
+          date: new Date(cursor.getTime()),
+          ratePercent: annualRatePercent,
+          dailyInterest,
+          cumulativeInterest,
+          combinedTotal: rrcBase + cumulativeInterest,
+        });
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      return {
+        rows,
+        elapsedDays: dayIndex,
+        totalInterest: cumulativeInterest,
+      };
+    }
+
+    function sliceIntoCalendarYears(principal, annualRatePercent, dayCountBasis, rrcBase, startDate, endDate) {
+      if (endDate < startDate) return [];
+
+      const slices = [];
+      let runningInterest = 0;
+      let cursor = new Date(startDate.getTime());
+
+      while (cursor <= endDate) {
+        const year = cursor.getFullYear();
+        const yearEnd = new Date(year, 11, 31);
+        yearEnd.setHours(0, 0, 0, 0);
+        const segEnd = yearEnd < endDate ? yearEnd : new Date(endDate.getTime());
+
+        const diffMs = segEnd.getTime() - cursor.getTime();
+        const days = Math.round(diffMs / MS_PER_DAY) + 1;
+        const perDay = computeDailyInterest(principal, annualRatePercent, dayCountBasis);
+        const segInterest = perDay * days;
+        runningInterest += segInterest;
+
+        slices.push({
+          year,
+          start: new Date(cursor.getTime()),
+          end: segEnd,
+          days,
+          ratePercent: annualRatePercent,
+          interest: segInterest,
+          cumulativeTotal: rrcBase + runningInterest,
+        });
+
+        cursor = new Date(segEnd.getTime());
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      return slices;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mclrInput = document.getElementById('mclrInput');
+      const endDateInput = document.getElementById('endDateInput');
+      const dayCountSelect = document.getElementById('dayCountSelect');
+
+      const effectiveRatePreview = document.getElementById('effectiveRatePreview');
+      const endDateDisplayNote = document.getElementById('endDateDisplayNote');
+      const validationMessage = document.getElementById('validationMessage');
+
+      const prominentFormulaLine = document.getElementById('prominentFormulaLine');
+      const prominentFinalLabel = document.getElementById('prominentFinalLabel');
+      const prominentFinalValue = document.getElementById('prominentFinalValue');
+      const prominentFinalSub = document.getElementById('prominentFinalSub');
+
+      const kpi1Label = document.getElementById('kpi1Label');
+      const kpi1Value = document.getElementById('kpi1Value');
+      const kpi1Sub = document.getElementById('kpi1Sub');
+
+      const kpi2Label = document.getElementById('kpi2Label');
+      const kpi2Value = document.getElementById('kpi2Value');
+      const kpi2Sub = document.getElementById('kpi2Sub');
+      const dailyTillTodayNote = document.getElementById('dailyTillTodayNote');
+
+      const kpi3Label = document.getElementById('kpi3Label');
+      const kpi3Value = document.getElementById('kpi3Value');
+      const kpi3Sub = document.getElementById('kpi3Sub');
+
+      const kpi4Label = document.getElementById('kpi4Label');
+      const kpi4Value = document.getElementById('kpi4Value');
+      const kpi4Sub = document.getElementById('kpi4Sub');
+
+      let trackedTodayIso = toIsoDate(new Date());
+      if (endDateInput && !endDateInput.value) {
+        endDateInput.value = trackedTodayIso;
+      }
+
+      function showValidation(msg) {
+        if (!validationMessage) return;
+        validationMessage.textContent = msg;
+        validationMessage.classList.remove('hidden');
+      }
+
+      function clearValidation() {
+        if (!validationMessage) return;
+        validationMessage.textContent = '';
+        validationMessage.classList.add('hidden');
+      }
+
+      function recalculate() {
+        try {
+          clearValidation();
+
+          const rawMclr = mclrInput ? parseFloat(mclrInput.value) : DEFAULT_MCLR_RATE;
+          const mclrRate = Number.isFinite(rawMclr) && rawMclr >= 0 ? rawMclr : DEFAULT_MCLR_RATE;
+          const totalRatePercent = mclrRate + SPREAD_RATE;
+
+          if (effectiveRatePreview) {
+            effectiveRatePreview.textContent = `${totalRatePercent.toFixed(2)}%`;
+          }
+
+          const startDate = parseIsoDate(POST_RRC_START_ISO);
+          const selectedEnd = endDateInput ? parseIsoDate(endDateInput.value) : parseIsoDate(trackedTodayIso);
+          const endDate = selectedEnd || parseIsoDate(trackedTodayIso);
+
+          const dayCountBasis = dayCountSelect && dayCountSelect.value === '366' ? 366 : 365;
+
+          if (endDateDisplayNote) {
+            endDateDisplayNote.textContent = `Daily accrual from 20/06/2023 till ${formatIndianDate(endDate)} (${dayCountBasis}-day basis).`;
+          }
+
+          if (endDate < startDate) {
+            showValidation('Selected end date is earlier than 20/06/2023 (the day after the 19/06/2023 RRC cutoff). Post-RRC daily interest is ₹0.00.');
+          }
+
+          const schedule = buildDailyScheduleFrom20Jun2023(
+            LOCKED_PRINCIPAL_PAID,
+            totalRatePercent,
+            dayCountBasis,
+            LOCKED_RRC_AMOUNT,
+            startDate,
+            endDate
+          );
+
+          const perDayInterest = computeDailyInterest(LOCKED_PRINCIPAL_PAID, totalRatePercent, dayCountBasis);
+          const postRrcInterest = schedule.totalInterest;
+          const totalRecoverable = LOCKED_RRC_AMOUNT + postRrcInterest;
+          const elapsedDays = schedule.elapsedDays;
+
+          if (kpi1Label) kpi1Label.textContent = 'RRC Base (As on 19/06/2023)';
+          if (kpi1Value) kpi1Value.textContent = formatINR(LOCKED_RRC_AMOUNT);
+          if (kpi1Sub) kpi1Sub.textContent = `Principal ${formatINRWhole(LOCKED_PRINCIPAL_PAID)} + Accrual up to 19/06/2023`;
+
+          if (kpi2Label) kpi2Label.textContent = 'Daily Interest (From 20/06/2023 Till Today)';
+          if (kpi2Value) kpi2Value.textContent = formatINR(postRrcInterest);
+          if (kpi2Sub) kpi2Sub.textContent = `Per-day rate: ${formatINR(perDayInterest)}/day`;
+          if (dailyTillTodayNote) {
+            dailyTillTodayNote.textContent = `Calculated daily till today (${formatIndianDate(parseIsoDate(trackedTodayIso))}); automatically updates tomorrow.`;
+          }
+
+          if (kpi3Label) kpi3Label.textContent = 'Elapsed Days (From 20/06/2023)';
+          if (kpi3Value) kpi3Value.textContent = `${elapsedDays.toLocaleString('en-IN')} Days`;
+          if (kpi3Sub) kpi3Sub.textContent = `Effective rate: ${totalRatePercent.toFixed(2)}% p.a. (${mclrRate.toFixed(2)}% + 2.00%)`;
+
+          if (kpi4Label) kpi4Label.textContent = 'Total Recoverable (RRC + Interest)';
+          if (kpi4Value) kpi4Value.textContent = formatINR(totalRecoverable);
+          if (kpi4Sub) {
+            kpi4Sub.textContent = `RRC ${formatINRWhole(LOCKED_RRC_AMOUNT)} + Interest ${formatINR(postRrcInterest)}`;
+          }
+
+          if (prominentFormulaLine) {
+            prominentFormulaLine.textContent = `₹65,53,598 (RRC) + [₹34,02,000 × ${totalRatePercent.toFixed(2)}% × (${elapsedDays.toLocaleString('en-IN')} days / ${dayCountBasis})] (20/06/2023 to ${formatIndianDate(endDate)})`;
+          }
+          if (prominentFinalLabel) {
+            prominentFinalLabel.textContent = `Total Recoverable As On ${formatIndianDate(endDate)}`;
+          }
+          if (prominentFinalValue) {
+            prominentFinalValue.textContent = formatINR(totalRecoverable);
+          }
+          if (prominentFinalSub) {
+            prominentFinalSub.textContent = `RRC ${formatINRWhole(LOCKED_RRC_AMOUNT)} + Daily Interest ${formatINR(postRrcInterest)} (${elapsedDays.toLocaleString('en-IN')} days)`;
+          }
+        } catch (err) {
+          showValidation('Unable to complete calculation. Please check your inputs.');
+        }
+      }
+
+      [mclrInput, endDateInput, dayCountSelect]
+        .filter(Boolean)
+        .forEach((ctrl) => {
+          ctrl.addEventListener('input', recalculate);
+          ctrl.addEventListener('change', recalculate);
+        });
+
+      setInterval(() => {
+        const currentTodayIso = toIsoDate(new Date());
+        if (currentTodayIso !== trackedTodayIso) {
+          const previousTodayIso = trackedTodayIso;
+          trackedTodayIso = currentTodayIso;
+          if (endDateInput && endDateInput.value === previousTodayIso) {
+            endDateInput.value = currentTodayIso;
+          }
+          if (dailyTillTodayNote) {
+            dailyTillTodayNote.textContent = `Calculated daily till today (${formatIndianDate(parseIsoDate(currentTodayIso))}); automatically updates tomorrow.`;
+          }
+          recalculate();
+        }
+      }, 60000);
+
+      recalculate();
+    });
+  </script>
+</body>
+</html>
